@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #game-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: #2e8b57;
+        }
+
+        button {
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #246b45;
+        }
+
+        #score {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <h1>Agrinho 2026</h1>
+        <div id="question-container">
+            <p id="question"></p>
+            <div id="answers"></div>
+        </div>
+        <div id="score"></div>
+        <button id="restart-btn" style="display:none;">Reiniciar Jogo</button>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Qual é o principal objetivo da agricultura sustentável?",
+                answers: [
+                    { text: "Maximizar lucro rápido", correct: false },
+                    { text: "Preservar o meio ambiente", correct: true },
+                    { text: "Produzir só alimentos industrializados", correct: false },
+                    { text: "Usar o máximo de químicos", correct: false }
+                ]
+            },
+            {
+                question: "Qual dessas ações ajuda a conservar a água?",
+                answers: [
+                    { text: "Plantar árvores", correct: true },
+                    { text: "Deixar torneiras abertas", correct: false },
+                    { text: "Desmatar áreas verdes", correct: false },
+                    { text: "Queimar resíduos", correct: false }
+                ]
+            },
+            {
+                question: "O que é reciclagem?",
+                answers: [
+                    { text: "Transformar lixo em novos produtos", correct: true },
+                    { text: "Queimar o lixo na rua", correct: false },
+                    { text: "Enterrar todo o lixo", correct: false },
+                    { text: "Jogar lixo no rio", correct: false }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const questionEl = document.getElementById('question');
+        const answersEl = document.getElementById('answers');
+        const scoreEl = document.getElementById('score');
+        const restartBtn = document.getElementById('restart-btn');
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            questionEl.textContent = q.question;
+            answersEl.innerHTML = '';
+            q.answers.forEach((answer, index) => {
+                const btn = document.createElement('button');
+                btn.textContent = answer.text;
+                btn.addEventListener('click', () => selectAnswer(answer));
+                answersEl.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(answer) {
+            if (answer.correct) {
+                score++;
+            }
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showScore();
+            }
+        }
+
+        function showScore() {
+            questionEl.textContent = "Fim do jogo!";
+            answersEl.innerHTML = '';
+            scoreEl.textContent = `Sua pontuação: ${score} / ${questions.length}`;
+            restartBtn.style.display = 'inline-block';
+        }
+
+        restartBtn.addEventListener('click', () => {
+            currentQuestion = 0;
+            score = 0;
+            scoreEl.textContent = '';
+            restartBtn.style.display = 'none';
+            showQuestion();
+        });
+
+        // Inicia o jogo
+        showQuestion();
+    </script>
+</body>
+</html>
